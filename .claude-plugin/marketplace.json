@@ -1,0 +1,17 @@
+{
+  "name": "almanac",
+  "owner": {
+    "name": "Almanac Labs, Inc.",
+    "email": "adam@almanac.io"
+  },
+  "metadata": {
+    "description": "Almanac's plugin for Claude Code: your team's Almanac docs, with skills for writing, answering, and comments."
+  },
+  "plugins": [
+    {
+      "name": "almanac",
+      "source": "./",
+      "description": "Your team's Almanac docs in Claude Code: read, search, write, and comment, with skills for writing docs, answering from them, and handling comments."
+    }
+  ]
+}

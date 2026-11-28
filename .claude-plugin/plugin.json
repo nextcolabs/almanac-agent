@@ -1,0 +1,10 @@
+{
+  "name": "almanac",
+  "description": "Read, search, write, and comment on your team's Almanac docs: shared markdown docs for people and AI agents, kept as plain files in GitHub.",
+  "version": "1.0.0",
+  "author": { "name": "Almanac Labs, Inc.", "email": "adam@almanac.io", "url": "https://almanac.io" },
+  "homepage": "https://almanac.io",
+  "repository": "https://github.com/nextcolabs/almanac-agent",
+  "license": "MIT",
+  "keywords": ["docs", "wiki", "markdown", "github", "mcp"]
+}

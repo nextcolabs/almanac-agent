@@ -1,0 +1,13 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.almanac/almanac",
+  "title": "Almanac",
+  "description": "Shared markdown docs for people and AI agents, kept as plain files in your team's GitHub repo.",
+  "version": "1.0.0",
+  "websiteUrl": "https://almanac.io",
+  "icons": [
+    { "src": "https://almanac.io/apple-touch-icon.png", "mimeType": "image/png", "sizes": ["180x180"] },
+    { "src": "https://almanac.io/logo.svg", "mimeType": "image/svg+xml", "sizes": ["any"] }
+  ],
+  "remotes": [{ "type": "streamable-http", "url": "https://almanac.io/mcp" }]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "almanac",
+  "version": "1.0.0",
+  "description": "Read, search, write, and comment on your team's Almanac docs.",
+  "mcpServers": {
+    "almanac": { "httpUrl": "https://almanac.io/mcp" }
+  }
+}
