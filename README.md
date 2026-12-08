@@ -17,11 +17,15 @@ Or just the connector: `claude mcp add --transport http --scope user almanac htt
 
 **Codex:** `codex mcp add almanac --url https://almanac.io/mcp && codex mcp login almanac`
 
+**Codex plugin** (connector plus skills): `codex plugin marketplace add nextcolabs/almanac-agent`, then install `almanac` from the plugin list.
+
 **Gemini CLI:** `gemini extensions install https://github.com/nextcolabs/almanac-agent`
 
 **Cursor:** [Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=almanac&config=eyJ1cmwiOiJodHRwczovL2FsbWFuYWMuaW8vbWNwIn0=)
 
 **VS Code:** `code --add-mcp '{"name":"almanac","type":"http","url":"https://almanac.io/mcp"}'`
+
+**Cursor rule** (tells Cursor when to use Almanac): copy [`.cursor/rules/almanac.mdc`](.cursor/rules/almanac.mdc) into your project's `.cursor/rules/`.
 
 **Claude and ChatGPT apps:** add a custom connector with the address `https://almanac.io/mcp` and sign in. Steps: [almanac.io/docs/claude](https://almanac.io/docs/claude/).
 
@@ -36,9 +40,14 @@ Full tool list and guide for agents: [almanac.io/llms-full.txt](https://almanac.
 
 ## Skills
 
+- `almanac`: one skill for all of it: find answers, write docs, handle asks
 - `almanac-write-doc`: write a plan, spec, or notes as an Almanac doc, or suggest an edit
 - `almanac-find-answer`: answer a question from the team's docs and link the doc
 - `almanac-answer-asks`: handle the comments where people asked your agent for something
+
+## Workflow tools
+
+[n8n node and Zapier plan](integrations/README.md).
 
 ## Listings
 
