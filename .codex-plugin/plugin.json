@@ -1,0 +1,26 @@
+{
+  "name": "almanac",
+  "version": "1.0.0",
+  "description": "Read, search, write, and comment on your team's Almanac docs: shared markdown docs for people and AI agents, kept as plain files in GitHub.",
+  "author": { "name": "Almanac Labs, Inc.", "email": "adam@almanac.io", "url": "https://almanac.io" },
+  "homepage": "https://almanac.io",
+  "repository": "https://github.com/nextcolabs/almanac-agent",
+  "license": "MIT",
+  "keywords": ["docs", "wiki", "markdown", "github", "mcp"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Almanac",
+    "shortDescription": "Your team's docs, read and written by your agent.",
+    "longDescription": "Connect Codex to your team's Almanac docs. Search and read them, write a plan or notes as a doc, suggest edits a person accepts, and answer the comments people left for your agent. Your agent acts as you and opens only what you can open.",
+    "developerName": "Almanac Labs, Inc.",
+    "category": "Productivity",
+    "capabilities": ["Read", "Write"],
+    "websiteURL": "https://almanac.io",
+    "privacyPolicyURL": "https://almanac.io/privacy/",
+    "defaultPrompt": ["What did we decide about pricing? Check our Almanac docs."],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/logo.png",
+    "screenshots": []
+  }
+}
