@@ -40,6 +40,12 @@ Full tool list and guide for agents: [almanac.io/llms-full.txt](https://almanac.
 
 ## Skills
 
+Add them to any agent the [skills](https://skills.sh) CLI supports. Connect Almanac in that agent first.
+
+```sh
+npx skills add nextcolabs/almanac-agent
+```
+
 - `almanac`: one skill for all of it: find answers, write docs, handle asks
 - `almanac-write-doc`: write a plan, spec, or notes as an Almanac doc, or suggest an edit
 - `almanac-find-answer`: answer a question from the team's docs and link the doc
