@@ -1,6 +1,6 @@
 # Workflow tool integrations
 
-Both talk to Almanac's MCP endpoint (`https://almanac.io/mcp`) with an Almanac key (Settings, Your agents; starts with `alm_`) sent as a bearer token, because workflow tools can't run the browser sign-in.
+Each talks to Almanac's MCP endpoint (`https://almanac.io/mcp`) with an Almanac key (Settings, Your agents; starts with `alm_`) sent as a bearer token, because workflow tools can't run the browser sign-in.
 
 ## n8n: built, not published
 
@@ -28,4 +28,14 @@ To publish: Pipedream has to add Almanac as an app first (API key auth, field `a
 
 To publish: a Make account. Create a new app in Make (Custom apps, Create a new app, name `almanac`, label Almanac), then paste each file into the matching tab: Base, the connection's Communication and Parameters, and for each module its Communication, Static parameters, Mappable parameters, Interface, and Samples. Make's TypeScript SDK can upload the same files with a Make API token instead of pasting. Run each module once in a test scenario with an `alm_` key. A public listing needs Make's app review, requested from the app's page in Make.
 
-Not started: Activepieces.
+## Activepieces: built, not published
+
+`activepieces/` is the piece `almanac`, laid out like a piece in Activepieces' repo (`src/index.ts` with `createPiece`, `src/lib/auth.ts`, `src/lib/actions/`), built on `@activepieces/pieces-framework` and `@activepieces/pieces-common` from npm. The connection is a `PieceAuth.SecretText` for the `alm_` key, checked with `list_workspaces`; a refused key shows Almanac's own reason. Three actions, Search Docs, Create Doc, and Update Doc (reads the doc for its base, then writes, so only the change merges), send the same JSON-RPC calls as the Pipedream and Make apps, through `httpClient` with the key as a bearer token. `cd integrations/activepieces && npm install && npm test` typechecks and runs 9 vitest tests against a stubbed request; the connection check was also run against the live endpoint with a made-up key and returned Almanac's 401 reason. Not yet run inside Activepieces or with a real key.
+
+The package is `activepieces-piece-almanac`. `npm pack` runs the tests and builds `dist/` first; the packed tarball installs in a clean folder and loads the piece with its three actions.
+
+To publish, either way needs Adam. On npm (needs the npm account): `npm publish --access public` from `integrations/activepieces`; anyone running Activepieces can then add it under Settings, My Pieces, Install Piece, by that package name. For every Activepieces user: a pull request from a fork of activepieces/activepieces adding it as `packages/pieces/community/almanac/`; after their review and merge it ships to Activepieces Cloud and npm.
+
+## CI
+
+`.github/workflows/integrations.yml` runs `npm test` for every integration here on each pull request and on main.
