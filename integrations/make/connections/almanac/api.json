@@ -1,0 +1,29 @@
+{
+  "url": "https://almanac.io/mcp",
+  "method": "POST",
+  "headers": {
+    "Authorization": "Bearer {{parameters.apiKey}}",
+    "Accept": "application/json, text/event-stream"
+  },
+  "body": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+      "name": "list_workspaces",
+      "arguments": {}
+    }
+  },
+  "response": {
+    "valid": {
+      "condition": "{{!body.error && !body.result.isError}}",
+      "message": "{{ifempty(body.error.message, body.result.content[1].text)}}"
+    },
+    "error": {
+      "message": "[{{statusCode}}] {{ifempty(body.error.message, 'Almanac did not accept this key.')}}"
+    }
+  },
+  "log": {
+    "sanitize": ["request.headers.authorization"]
+  }
+}

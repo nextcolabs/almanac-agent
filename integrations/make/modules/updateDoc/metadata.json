@@ -1,0 +1,7 @@
+{
+  "label": "Update Doc",
+  "description": "Replaces a doc's markdown. Only what changed is merged, so people typing at the same time keep their words. Unless the workspace allows direct edits, it becomes a suggested edit a person accepts.",
+  "typeId": 4,
+  "crud": "update",
+  "accountName": "almanac"
+}

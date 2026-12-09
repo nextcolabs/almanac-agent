@@ -1,0 +1,7 @@
+{
+  "label": "Search Docs",
+  "description": "Finds docs by words in their title or text, best match first: up to 10, each with its id, title, url, and a snippet.",
+  "typeId": 4,
+  "crud": "read",
+  "accountName": "almanac"
+}

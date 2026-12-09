@@ -1,0 +1,22 @@
+[
+  {
+    "name": "title",
+    "type": "text",
+    "label": "Title",
+    "help": "The doc title.",
+    "required": true
+  },
+  {
+    "name": "content",
+    "type": "text",
+    "label": "Markdown",
+    "help": "The doc's text as markdown.",
+    "multiline": true
+  },
+  {
+    "name": "folderId",
+    "type": "text",
+    "label": "Folder ID",
+    "help": "Leave empty for the Inbox."
+  }
+]

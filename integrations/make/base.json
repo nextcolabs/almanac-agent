@@ -1,0 +1,19 @@
+{
+  "baseUrl": "https://almanac.io",
+  "headers": {
+    "Authorization": "Bearer {{connection.apiKey}}",
+    "Accept": "application/json, text/event-stream"
+  },
+  "response": {
+    "valid": {
+      "condition": "{{!body.error && !body.result.isError}}",
+      "message": "{{ifempty(body.error.message, body.result.content[1].text)}}"
+    },
+    "error": {
+      "message": "[{{statusCode}}] {{ifempty(body.error.message, body.result.content[1].text)}}"
+    }
+  },
+  "log": {
+    "sanitize": ["request.headers.authorization"]
+  }
+}

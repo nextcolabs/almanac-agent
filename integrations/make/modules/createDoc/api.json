@@ -1,0 +1,23 @@
+{
+  "url": "/mcp",
+  "method": "POST",
+  "body": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+      "name": "create_doc",
+      "arguments": {
+        "title": "{{parameters.title}}",
+        "content": "{{ifempty(parameters.content, undefined)}}",
+        "folder_id": "{{ifempty(parameters.folderId, undefined)}}"
+      }
+    }
+  },
+  "response": {
+    "output": {
+      "id": "{{replace(replace(body.result.content[1].text, '/^Created doc /', emptystring), '/\\.$/', emptystring)}}",
+      "text": "{{body.result.content[1].text}}"
+    }
+  }
+}

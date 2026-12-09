@@ -1,0 +1,9 @@
+{
+  "name": "almanac",
+  "label": "Almanac",
+  "version": 1,
+  "description": "Shared docs for people and their AI agents. Search, create, and update your team's docs.",
+  "theme": "#1f1f1f",
+  "language": "en",
+  "website": "https://almanac.io"
+}

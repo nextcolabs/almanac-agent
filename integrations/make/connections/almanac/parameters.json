@@ -1,0 +1,10 @@
+[
+  {
+    "name": "apiKey",
+    "type": "password",
+    "label": "API Key",
+    "help": "Make a key in Almanac under Settings, Your agents. It starts with alm_.",
+    "required": true,
+    "editable": true
+  }
+]

@@ -22,4 +22,10 @@ Needs a Zapier account (free) to start. Zapier builds apps with its CLI (`zapier
 
 To publish: Pipedream has to add Almanac as an app first (API key auth, field `api_key`, sent as `Authorization: Bearer`). Its integrations team does that on request at https://pipedream.com/support. Once the app exists, these files go into Pipedream's components repo under `components/almanac/`.
 
-Not started: Make, Activepieces.
+## Make: built, not published
+
+`make/` is a Make custom app, one JSON file per section the way Make exports an app: `base.json` (the key as `Authorization: Bearer`, Almanac's errors as Make errors, the key hidden in logs), the connection `connections/almanac/` (an API Key password field, checked with `list_workspaces`), and three action modules under `modules/`, Search Docs, Create Doc, and Update Doc (reads the doc for its base, then writes, so only the change merges). Each module folder holds its `api`, `expect` (inputs), `parameters`, `interface` (outputs), `samples`, and `metadata`. The requests are the same JSON-RPC calls the Pipedream app makes. `cd integrations/make && npm test` runs 9 tests with no install: every file parses, the sections fit together, and each module, run against stubbed replies with a small stand-in for Make's expression language, sends the same bodies as the Pipedream app. The files also pass the schemas Make's own editor checks against (`references/editor-schemas` in Make's `make-apps-skill`). Not yet run inside Make or against the live endpoint.
+
+To publish: a Make account. Create a new app in Make (Custom apps, Create a new app, name `almanac`, label Almanac), then paste each file into the matching tab: Base, the connection's Communication and Parameters, and for each module its Communication, Static parameters, Mappable parameters, Interface, and Samples. Make's TypeScript SDK can upload the same files with a Make API token instead of pasting. Run each module once in a test scenario with an `alm_` key. A public listing needs Make's app review, requested from the app's page in Make.
+
+Not started: Activepieces.
