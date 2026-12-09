@@ -19,7 +19,7 @@ Or just the connector: `claude mcp add --transport http --scope user almanac htt
 
 **Codex plugin** (connector plus skills): `codex plugin marketplace add nextcolabs/almanac-agent`, then install `almanac` from the plugin list.
 
-**Gemini CLI:** `gemini extensions install https://github.com/nextcolabs/almanac-agent`
+**Gemini CLI:** `gemini extensions install https://github.com/nextcolabs/almanac-agent` (also listed in the [Gemini CLI extensions gallery](https://geminicli.com/extensions/))
 
 **Cursor:** [Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=almanac&config=eyJ1cmwiOiJodHRwczovL2FsbWFuYWMuaW8vbWNwIn0=)
 
