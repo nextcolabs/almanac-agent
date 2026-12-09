@@ -1,0 +1,24 @@
+[
+  {
+    "name": "docId",
+    "type": "text",
+    "label": "Doc ID",
+    "help": "The doc's id, from Search Docs or the end of the doc's Almanac url (/d/<id>).",
+    "required": true
+  },
+  {
+    "name": "content",
+    "type": "text",
+    "label": "Markdown",
+    "help": "The whole doc as markdown.",
+    "multiline": true,
+    "required": true
+  },
+  {
+    "name": "why",
+    "type": "text",
+    "label": "Why",
+    "help": "A few words on the reason, shown in the doc's history.",
+    "required": true
+  }
+]

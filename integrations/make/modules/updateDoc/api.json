@@ -1,0 +1,49 @@
+[
+  {
+    "url": "/mcp",
+    "method": "POST",
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "tools/call",
+      "params": {
+        "name": "read_doc",
+        "arguments": {
+          "doc_id": "{{parameters.docId}}"
+        }
+      }
+    },
+    "response": {
+      "valid": {
+        "condition": "{{!body.error && !body.result.isError && replace(body.result.content[1].text, '/^[^]*?\\nbase: /', emptystring) != body.result.content[1].text}}",
+        "message": "{{ifempty(body.error.message, if(body.result.isError, body.result.content[1].text, 'Almanac returned no base for this doc, so it cannot be updated safely.'))}}"
+      },
+      "temp": {
+        "base": "{{replace(replace(body.result.content[1].text, '/^[^]*?\\nbase: /', emptystring), '/\\n[^]*$/', emptystring)}}"
+      }
+    }
+  },
+  {
+    "url": "/mcp",
+    "method": "POST",
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "tools/call",
+      "params": {
+        "name": "write_doc",
+        "arguments": {
+          "doc_id": "{{parameters.docId}}",
+          "content": "{{parameters.content}}",
+          "base": "{{temp.base}}",
+          "why": "{{parameters.why}}"
+        }
+      }
+    },
+    "response": {
+      "output": {
+        "text": "{{body.result.content[1].text}}"
+      }
+    }
+  }
+]

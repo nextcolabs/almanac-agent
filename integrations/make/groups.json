@@ -1,0 +1,6 @@
+[
+  {
+    "label": "Docs",
+    "modules": ["searchDocs", "createDoc", "updateDoc"]
+  }
+]

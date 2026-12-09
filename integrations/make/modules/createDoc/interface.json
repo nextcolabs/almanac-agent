@@ -1,0 +1,12 @@
+[
+  {
+    "name": "id",
+    "type": "text",
+    "label": "Doc ID"
+  },
+  {
+    "name": "text",
+    "type": "text",
+    "label": "Answer"
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "label": "Create Doc",
+  "description": "Creates a doc in a folder, or in the Inbox without one.",
+  "typeId": 4,
+  "crud": "create",
+  "accountName": "almanac"
+}

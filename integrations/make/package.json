@@ -1,0 +1,7 @@
+{
+  "name": "almanac-make-app",
+  "private": true,
+  "description": "Make custom app for Almanac: search, create, and update docs.",
+  "license": "MIT",
+  "scripts": { "test": "node --test test/*.test.mjs" }
+}

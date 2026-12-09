@@ -1,0 +1,20 @@
+{
+  "url": "/mcp",
+  "method": "POST",
+  "body": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+      "name": "search_docs",
+      "arguments": {
+        "query": "{{parameters.query}}"
+      }
+    }
+  },
+  "response": {
+    "output": {
+      "text": "{{body.result.content[1].text}}"
+    }
+  }
+}
