@@ -1,0 +1,13 @@
+{
+  "name": "@pipedream/almanac",
+  "version": "0.0.1",
+  "description": "Pipedream Almanac Components",
+  "main": "almanac.app.mjs",
+  "keywords": ["pipedream", "almanac"],
+  "homepage": "https://pipedream.com/apps/almanac",
+  "author": "Almanac Labs, Inc. <adam@almanac.io> (https://almanac.io/)",
+  "license": "MIT",
+  "publishConfig": { "access": "public" },
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "dependencies": { "@pipedream/platform": "^3.4.0" }
+}
