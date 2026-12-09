@@ -1,7 +1,6 @@
 import { createAction, Property } from '@activepieces/pieces-framework';
 import { almanacAuth } from '../auth';
 import { callTool } from '../common/client';
-import { docIdProp } from '../common/props';
 
 export const updateDoc = createAction({
   auth: almanacAuth,
@@ -12,7 +11,11 @@ export const updateDoc = createAction({
   audience: 'both',
   aiMetadata: { description: "Replace an Almanac doc's markdown with a reason shown in its history.", idempotent: false },
   props: {
-    docId: docIdProp,
+    docId: Property.ShortText({
+      displayName: 'Doc ID',
+      description: "The doc's id, from Search Docs or the end of the doc's Almanac url (`/d/<id>`).",
+      required: true,
+    }),
     content: Property.LongText({ displayName: 'Markdown', description: 'The whole doc as markdown.', required: true }),
     why: Property.ShortText({ displayName: 'Why', description: "A few words on the reason, shown in the doc's history.", required: true }),
   },
