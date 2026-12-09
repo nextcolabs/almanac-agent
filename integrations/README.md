@@ -16,4 +16,10 @@ Needs a Zapier account (free) to start. Zapier builds apps with its CLI (`zapier
 - Triggers and actions would each wrap one MCP tool: New Comment or Ask (`pending_asks`), Search Docs, Create Doc, Add Comment.
 - Waits on Adam: create the Zapier developer account and run `zapier init`/`zapier login` once. After that the build can be done here.
 
-Not started: Make, Pipedream, Activepieces.
+## Pipedream: built, not published
+
+`pipedream/` is the app `almanac` in Pipedream's registry layout: `almanac.app.mjs` (the key as `$auth.api_key`, one `callTool` method) and three actions, Search Docs, Create Doc, and Update Doc (reads the doc for its base, then writes, so only the change merges). It uses `axios` from `@pipedream/platform`, as Pipedream's registry asks. `cd integrations/pipedream && npm install && npm test` runs 7 tests against a stubbed request (not yet run against the live endpoint, which needs a key).
+
+To publish: Pipedream has to add Almanac as an app first (API key auth, field `api_key`, sent as `Authorization: Bearer`). Its integrations team does that on request at https://pipedream.com/support. Once the app exists, these files go into Pipedream's components repo under `components/almanac/`.
+
+Not started: Make, Activepieces.
