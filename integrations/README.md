@@ -32,7 +32,9 @@ To publish: a Make account. Create a new app in Make (Custom apps, Create a new 
 
 `activepieces/` is the piece `almanac`, laid out like a piece in Activepieces' repo (`src/index.ts` with `createPiece`, `src/lib/auth.ts`, `src/lib/actions/`), built on `@activepieces/pieces-framework` and `@activepieces/pieces-common` from npm. The connection is a `PieceAuth.SecretText` for the `alm_` key, checked with `list_workspaces`; a refused key shows Almanac's own reason. Three actions, Search Docs, Create Doc, and Update Doc (reads the doc for its base, then writes, so only the change merges), send the same JSON-RPC calls as the Pipedream and Make apps, through `httpClient` with the key as a bearer token. `cd integrations/activepieces && npm install && npm test` typechecks and runs 9 vitest tests against a stubbed request; the connection check was also run against the live endpoint with a made-up key and returned Almanac's 401 reason. Not yet run inside Activepieces or with a real key.
 
-To publish, either way needs Adam: contribute it to Activepieces' repo as `packages/pieces/community/almanac/` (a pull request from a fork; it then ships to every Activepieces user and npm on merge), or publish it to npm under our own scope from a fork checkout (`npm run publish-piece almanac`), after which anyone can install it in Activepieces under Settings, My Pieces, Install Piece.
+The package is `activepieces-piece-almanac`. `npm pack` runs the tests and builds `dist/` first; the packed tarball installs in a clean folder and loads the piece with its three actions.
+
+To publish, either way needs Adam. On npm (needs the npm account): `npm publish --access public` from `integrations/activepieces`; anyone running Activepieces can then add it under Settings, My Pieces, Install Piece, by that package name. For every Activepieces user: a pull request from a fork of activepieces/activepieces adding it as `packages/pieces/community/almanac/`; after their review and merge it ships to Activepieces Cloud and npm.
 
 ## CI
 

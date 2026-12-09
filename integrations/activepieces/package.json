@@ -1,12 +1,29 @@
 {
-  "name": "@almanac/piece-almanac",
+  "name": "activepieces-piece-almanac",
   "version": "0.0.1",
-  "private": true,
+  "description": "Activepieces piece for Almanac: search, create, and update docs.",
+  "keywords": [
+    "activepieces",
+    "piece",
+    "almanac"
+  ],
+  "homepage": "https://almanac.io",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nextcolabs/almanac-agent.git",
+    "directory": "integrations/activepieces"
+  },
+  "author": "Almanac Labs, Inc. <adam@almanac.io> (https://almanac.io/)",
+  "license": "MIT",
   "main": "./dist/src/index.js",
   "types": "./dist/src/index.d.ts",
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "tsc -p tsconfig.json --noEmit && vitest run"
+    "test": "tsc -p tsconfig.json --noEmit && vitest run",
+    "prepack": "npm test && npm run build"
   },
   "dependencies": {
     "@activepieces/pieces-common": "0.12.5",
