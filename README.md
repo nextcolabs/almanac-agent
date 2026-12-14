@@ -13,6 +13,8 @@ claude plugin marketplace add nextcolabs/almanac-agent
 claude plugin install almanac@almanac
 ```
 
+Checked end to end on 2026-12-13 in a clean project with a scratch HOME: both commands succeed, `claude plugin validate` passes, four skills install, and the connector resolves to `https://almanac.io/mcp` (it then asks you to sign in).
+
 Or just the connector: `claude mcp add --transport http --scope user almanac https://almanac.io/mcp`
 
 **Codex:** `codex mcp add almanac --url https://almanac.io/mcp && codex mcp login almanac`
