@@ -1,10 +1,11 @@
 {
   "name": "almanac",
-  "description": "Read, search, write, and comment on your team's Almanac docs: shared markdown docs for people and AI agents, kept as plain files in GitHub.",
-  "version": "1.0.0",
+  "description": "Almanac (almanac.io) is where a team keeps its rules, decisions, and plans, on pages all its AIs can read and people can edit and approve. Read, search, write, and comment on them from Claude.",
+  "version": "1.1.0",
   "author": { "name": "Almanac Labs, Inc.", "email": "adam@almanac.io", "url": "https://almanac.io" },
   "homepage": "https://almanac.io",
+  "privacyPolicyUrl": "https://almanac.io/privacy/",
   "repository": "https://github.com/nextcolabs/almanac-agent",
   "license": "MIT",
-  "keywords": ["docs", "wiki", "markdown", "github", "mcp"]
+  "keywords": ["team docs", "shared memory", "team memory", "shared context", "team guide", "agent instructions", "agents.md", "knowledge base", "wiki", "decisions", "docs", "markdown", "mcp"]
 }
