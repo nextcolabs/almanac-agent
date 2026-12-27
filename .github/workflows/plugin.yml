@@ -1,0 +1,23 @@
+name: plugin
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  same-words:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # plugins/almanac is the copy Claude's plugin directory reads. It must match the plugin at the top of this repo.
+      - name: The directory copy matches
+        run: |
+          diff -r skills plugins/almanac/skills
+          diff .mcp.json plugins/almanac/.mcp.json
+          diff .claude-plugin/plugin.json plugins/almanac/.claude-plugin/plugin.json
+          diff LICENSE plugins/almanac/LICENSE
+      - name: The directory copy holds only files the directory accepts
+        run: |
+          extra=$(find plugins/almanac -not -type d | grep -vE '^plugins/almanac/(LICENSE|README\.md|\.mcp\.json|\.claude-plugin/(plugin\.json|icon\.png)|skills/[a-z-]+/SKILL\.md)$' || true)
+          if [ -n "$extra" ]; then echo "$extra"; exit 1; fi

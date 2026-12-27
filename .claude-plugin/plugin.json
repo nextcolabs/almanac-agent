@@ -1,7 +1,7 @@
 {
   "name": "almanac",
   "description": "Almanac (almanac.io) is where a team keeps its rules, decisions, and plans, on pages all its AIs can read and people can edit and approve. Read, search, write, and comment on them from Claude.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": { "name": "Almanac Labs, Inc.", "email": "adam@almanac.io", "url": "https://almanac.io" },
   "homepage": "https://almanac.io",
   "privacyPolicyUrl": "https://almanac.io/privacy/",

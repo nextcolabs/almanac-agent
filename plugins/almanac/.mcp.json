@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "almanac": { "type": "http", "url": "https://almanac.io/mcp" }
+  }
+}

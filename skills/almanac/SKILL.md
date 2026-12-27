@@ -5,7 +5,7 @@ description: Work with the team's guide, rules, decisions, and docs in Almanac t
 
 # Almanac
 
-Almanac holds the team's docs as markdown, with comments, tasks, and history. Use the `almanac` MCP server (https://almanac.io/mcp). If its tools are missing, add it: `claude mcp add --transport http --scope user almanac https://almanac.io/mcp`, then sign in. You act as the person and can open only what they can open.
+Almanac holds the team's docs as markdown, with comments, tasks, and history. Use the `almanac` MCP server (https://almanac.io/mcp). If its tools are missing, ask the person to connect that address as an MCP server in their agent and sign in. You act as the person and can open only what they can open.
 
 ## Get briefed
 
